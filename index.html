@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>رَكِّز | مركز الكلمة</title>
+  <meta name="description" content="رَكِّز — مساحة تدريبية للتركيز وتنظيم الذات: شرح مبسّط، تمارين قصيرة، أدوات يومية، وبرنامج 30 يوم.">
+  <meta name="theme-color" content="#1C3B57">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="رَكِّز">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="bar-back" id="bar-back" data-back="1" aria-label="رجوع">›</button>
+    <span class="bar-title" id="bar-title">رَكِّز</span>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="tabbar">
+    <button data-tab="home"><span class="ti">⌂</span>الرئيسية</button>
+    <button data-tab="program"><span class="ti">▤</span>البرنامج</button>
+    <button data-tab="learn"><span class="ti">✎</span>تعلّم</button>
+    <button data-tab="tools"><span class="ti">◈</span>الأدوات</button>
+    <button data-tab="more"><span class="ti">☰</span>المزيد</button>
+  </nav>
+
+  <div id="toast"></div>
+  <div id="modal"></div>
+  <div id="focusmode"></div>
+  <div id="onboard"></div>
+
+  <script src="js/web.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/tools2.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/more.js"></script>
+  <script src="js/actions.js"></script>
+  <script>
+    (function () {
+      window.RAK_RENDER();
+      window.RAK_ONBOARD();
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) { window.RAK.saveNow(); }
+      });
+      window.addEventListener('pagehide', function () { window.RAK.saveNow(); });
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
